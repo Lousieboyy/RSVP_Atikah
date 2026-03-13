@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Walimatul Urus | Sarah & Harris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <h3 class="splash-subtitle">Raikan Cinta</h3>
+            <h1 class="splash-title">Nur Atikah</h1>
+            <span class="splash-amp">&amp;</span>
+            <h1 class="splash-title">Mohamad Izharuddin</h1>
+            <button id="enter-btn" class="enter-btn">Buka Undangan</button>
+        </div>
+        <div class="flower-corner flower-top-left"></div>
+        <div class="flower-corner flower-bottom-right"></div>
+    </div>
+
+    <!-- Main Content App -->
+    <div class="app-container" id="app-container">
+        
+        <!-- Section: Home / Hero -->
+        <section id="home" class="section active">
+            <div class="hero-container">
+                <div class="flower-decoration top"></div>
+                <div class="hero-content fade-in-up">
+                    <p class="bismillah">‎بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+                    <p class="subtitle mt-2">RAIKAN CINTA</p>
+                    <h1 class="names">Nur Atikah <br> & <br> Mohamad Izharuddin</h1>
+                    <div class="date-box mt-4">
+                        <p class="day">SABTU</p>
+                        <p class="date">30.05.2026</p>
+                    </div>
+                    <p class="hashtag mt-2">#CintaSelamanya</p>
+                </div>
+                <!-- Countdown -->
+                <div class="countdown-wrapper fade-in-up delay-1">
+                    <h3 class="countdown-title">Menghitung Hari</h3>
+                    <div id="countdown" class="countdown">
+                        <div class="time-box">
+                            <span id="days">00</span>
+                            <small>Hari</small>
+                        </div>
+                        <div class="time-box">
+                            <span id="hours">00</span>
+                            <small>Jam</small>
+                        </div>
+                        <div class="time-box">
+                            <span id="minutes">00</span>
+                            <small>Minit</small>
+                        </div>
+                        <div class="time-box">
+                            <span id="seconds">00</span>
+                            <small>Saat</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="flower-decoration bottom"></div>
+            </div>
+        </section>
+
+        <!-- Section: Calendar / Details -->
+        <section id="calendar" class="section">
+            <div class="section-content">
+                <div class="flower-decoration top"></div>
+                <h2 class="section-title">Tarikh & Masa</h2>
+                <div class="card fade-in-up">
+                    <i class="fa-regular fa-calendar-check card-icon"></i>
+                    <h3>Tarikh</h3>
+                    <p>Sabtu, 30 Mei 2026</p>
+                    <p>14 Zulhijjah 1447H</p>
+                    <hr>
+                    <i class="fa-regular fa-clock card-icon mt-3"></i>
+                    <h3>Masa</h3>
+                    <p>11:00 AM - 4:00 PM</p>
+                    <hr>
+                    <i class="fa-solid fa-bell card-icon mt-3"></i>
+                    <h3>Atur Cara Majlis</h3>
+                    <ul class="schedule-list">
+                        <li><span>11:00 AM</span> Ketibaan Tetamu</li>
+                        <li><span>12:30 PM</span> Ketibaan Pengantin</li>
+                        <li><span>1:00 PM</span> Makan Beradab</li>
+                        <li><span>4:00 PM</span> Bersurai</li>
+                    </ul>
+                </div>
+                <div class="flower-decoration bottom"></div>
+            </div>
+        </section>
+
+        <!-- Section: RSVP -->
+        <section id="rsvp" class="section">
+            <div class="section-content">
+                <div class="flower-decoration top"></div>
+                <h2 class="section-title">RSVP</h2>
+                <p class="text-center mb-4">Sila sahkan kehadiran anda sebelum 15 Mei 2026.</p>
+                <div class="card fade-in-up">
+                    <form id="rsvp-form" class="rsvp-form">
+                        <div class="form-group">
+                            <label for="name">Nama Penuh</label>
+                            <input type="text" id="name" placeholder="Masukkan nama anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendance">Kehadiran</label>
+                            <select id="attendance" required>
+                                <option value="" disabled selected>Pilih kehadiran</option>
+                                <option value="Hadir">Hadir</option>
+                                <option value="Tidak Hadir">Tidak Hadir</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="pax-group">
+                            <label for="pax">Jumlah Kehadiran</label>
+                            <select id="pax">
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                                <option value="5">5 Orang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="wishes">Ucapan (Pilihan)</label>
+                            <textarea id="wishes" rows="3" placeholder="Tinggalkan ucapan untuk pengantin..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Hantar RSVP</button>
+                    </form>
+                </div>
+                <div class="flower-decoration bottom"></div>
+            </div>
+        </section>
+
+        <!-- Section: Location -->
+        <section id="location" class="section">
+            <div class="section-content">
+                <div class="flower-decoration top"></div>
+                <h2 class="section-title">Lokasi Majlis</h2>
+                <div class="card fade-in-up">
+                    <i class="fa-solid fa-location-dot card-icon"></i>
+                    <h3>Kediaman Pengantin</h3>
+                    <p class="address">
+                        No 49, Jalan Mawar 2/4,<br>
+                        Persiaran Amanjaya 3,<br>
+                        Bandar Amanjaya, 08000<br>
+                        Sungai Petani, Kedah.
+                    </p>
+                    <div class="map-buttons mt-4">
+                        <a href="https://maps.google.com/?q=No+49,+Jalan+Mawar+2/4,+Persiaran+Amanjaya+3,+Bandar+Amanjaya,+08000+Sungai+Petani,+Kedah" target="_blank" class="map-btn google"><i class="fa-brands fa-google"></i> Google Maps</a>
+                        <a href="https://waze.com/ul?q=No+49+Jalan+Mawar+2/4+Bandar+Amanjaya+Sungai+Petani" target="_blank" class="map-btn waze"><i class="fa-brands fa-waze"></i> Waze</a>
+                    </div>
+                </div>
+                <div class="flower-decoration bottom"></div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section id="contact" class="section">
+            <div class="section-content">
+                <div class="flower-decoration top"></div>
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="text-center mb-4">Untuk sebarang pertanyaan, sila hubungi wakil kami:</p>
+                <div class="card fade-in-up">
+                    <div class="contact-item">
+                        <div class="contact-info">
+                            <h4>Haikal</h4>
+                            <p>Wakil Keluarga</p>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="tel:0166042644" class="icon-btn"><i class="fa-solid fa-phone"></i></a>
+                            <a href="https://wa.me/60166042644" target="_blank" class="icon-btn whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="contact-item mt-3">
+                        <div class="contact-info">
+                            <h4>Wakil 2</h4>
+                            <p>Wakil Keluarga</p>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="#" class="icon-btn"><i class="fa-solid fa-phone"></i></a>
+                            <a href="#" class="icon-btn whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flower-decoration bottom"></div>
+            </div>
+        </section>
+
+        <!-- Bottom Drawer Navigation -->
+        <nav class="bottom-nav">
+            <a href="#home" class="nav-item active" data-target="home">
+                <i class="fa-solid fa-house"></i>
+                <span>Utama</span>
+            </a>
+            <a href="#calendar" class="nav-item" data-target="calendar">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Kalendar</span>
+            </a>
+            <a href="#rsvp" class="nav-item" data-target="rsvp">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>RSVP</span>
+            </a>
+            <a href="#location" class="nav-item" data-target="location">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Lokasi</span>
+            </a>
+            <a href="#contact" class="nav-item" data-target="contact">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span>Hubungi</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>
