@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // --- Splash Screen Logic ---
     const enterBtn = document.getElementById('enter-btn');
     const splashScreen = document.getElementById('splash-screen');
@@ -19,14 +19,14 @@ document.addEventListener('DOMContentLoaded', () => {
     navItems.forEach(item => {
         item.addEventListener('click', (e) => {
             e.preventDefault();
-            
+
             // Allow smooth scrolling if needed, but here we act like tabs
             const targetId = item.getAttribute('data-target');
-            
+
             // Remove active class from all
             navItems.forEach(nav => nav.classList.remove('active'));
             sections.forEach(sec => sec.classList.remove('active'));
-            
+
             // Add active class to clicked nav and target section
             item.classList.add('active');
             document.getElementById(targetId).classList.add('active');
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             animatedElements.forEach(el => {
                 el.style.animation = 'none';
                 el.offsetHeight; /* trigger reflow */
-                el.style.animation = null; 
+                el.style.animation = null;
             });
 
             // Scroll to top when changing tabs
@@ -90,23 +90,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('rsvp-form');
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        
-        // Basic alert for now, can be connected to Google Sheets / Formsubmit later
+
         const name = document.getElementById('name').value;
         const attendance = document.getElementById('attendance').value;
-        
+        const pax = document.getElementById('pax').value;
+        const wishes = document.getElementById('wishes').value;
+
         const btn = document.querySelector('.submit-btn');
         const originalText = btn.innerText;
-        btn.innerText = "Menghantar...";
+        btn.innerText = "Membuka WhatsApp...";
         btn.disabled = true;
 
-        // Simulate network request
+        // Create WhatsApp Message
+        let message = `Assalamualaikum, saya *${name}* ingin mengesahkan RSVP untuk majlis walimatul urus Atikah & Izharuddin.\n\n*Kehadiran:* ${attendance}`;
+
+        if (attendance === 'Hadir') {
+            message += `\n*Jumlah Kehadiran:* ${pax} Orang`;
+        }
+
+        if (wishes.trim() !== '') {
+            message += `\n*Ucapan:* ${wishes}`;
+        }
+
+        // Phone number of Wakils (Haikal)
+        const phone = "60166042644";
+        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+        // Open WhatsApp and reset form
         setTimeout(() => {
-            alert(`Terima Kasih, ${name}! RSVP anda (${attendance}) telah direkodkan.`);
+            window.open(whatsappUrl, '_blank');
             form.reset();
+            paxGroup.style.display = 'block'; // reset to default
             btn.innerText = originalText;
             btn.disabled = false;
-        }, 1500);
+        }, 800);
     });
 
 });
